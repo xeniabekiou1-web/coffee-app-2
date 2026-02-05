@@ -1,0 +1,55 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Do you like coffee?</title>
+  <style>
+    body{margin:0;height:100vh;display:grid;place-items:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(135deg,#f6f1ea,#efe7dd);overflow:hidden;}
+    .card{width:min(520px,92vw);background:#fff;border-radius:18px;padding:28px 22px;box-shadow:0 12px 30px rgba(0,0,0,.12);text-align:center;position:relative;z-index:1;}
+    h1{margin:0 0 6px;font-size:28px;} p{margin:0 0 18px;opacity:.75;}
+    .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+    button{border:0;border-radius:14px;padding:12px 18px;font-size:16px;cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,.10);transition:transform .08s ease;user-select:none;-webkit-tap-highlight-color:transparent;}
+    button:active{transform:scale(.98);} #yesBtn{background:#2f7d32;color:white;}
+    #noBtn{background:#d32f2f;color:white;position:fixed;left:50%;top:50%;transform:translate(90px,80px);z-index:2;}
+    .result{margin-top:16px;font-size:18px;font-weight:600;display:none;}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Do you like coffee? ☕</h1>
+    <p>Pick one… if you can.</p>
+    <div class="btns"><button id="yesBtn">Yes</button></div>
+    <div class="result" id="result"></div>
+  </div>
+
+  <button id="noBtn" aria-label="No">No</button>
+
+  <script>
+    const yesBtn=document.getElementById("yesBtn"), noBtn=document.getElementById("noBtn"), result=document.getElementById("result");
+    const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+
+    function moveNoButton(){
+      const rect=noBtn.getBoundingClientRect(), padding=12;
+      const maxX=window.innerWidth-rect.width-padding, maxY=window.innerHeight-rect.height-padding;
+      const x=clamp(Math.random()*maxX,padding,maxX), y=clamp(Math.random()*maxY,padding,maxY);
+      noBtn.style.left=x+"px"; noBtn.style.top=y+"px"; noBtn.style.transform="translate(0,0)";
+    }
+
+    noBtn.addEventListener("pointerenter", moveNoButton);
+    noBtn.addEventListener("pointerdown", e=>{e.preventDefault(); moveNoButton();});
+    noBtn.addEventListener("click", e=>{e.preventDefault(); moveNoButton();});
+
+    yesBtn.addEventListener("click", ()=>{
+      result.style.display="block";
+      result.textContent="Correct answer 😄☕️";
+      noBtn.remove();
+      yesBtn.disabled=true;
+      yesBtn.textContent="Yes ✅";
+    });
+
+    moveNoButton();
+    window.addEventListener("resize", moveNoButton);
+  </script>
+</body>
+</html>
